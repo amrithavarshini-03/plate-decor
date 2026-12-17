@@ -16,15 +16,37 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem("brb_lang") as Language;
-    if (saved === "en" || saved === "ta") {
-      setLanguageState(saved);
+    try {
+      const saved = (localStorage.getItem("brb_lang") || sessionStorage.getItem("brb_lang")) as Language | null;
+      if (saved === "en" || saved === "ta") {
+        setLanguageState(saved);
+        document.documentElement.lang = saved;
+      }
+    } catch {
+      // ignore storage errors
     }
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "brb_lang" && (e.newValue === "en" || e.newValue === "ta")) {
+        setLanguageState(e.newValue);
+        document.documentElement.lang = e.newValue;
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem("brb_lang", lang);
+    try {
+      localStorage.setItem("brb_lang", lang);
+      sessionStorage.setItem("brb_lang", lang);
+    } catch {
+      // ignore storage errors
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
   };
 
   const toggleLanguage = () => {

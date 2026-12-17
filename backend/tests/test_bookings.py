@@ -77,3 +77,34 @@ def test_validation_error_on_invalid_booking(client):
     # Missing required customer_name and phone
     response = client.post("/api/bookings", json={"occasion": "wedding"})
     assert response.status_code == 422
+
+
+def test_customer_cancel_requires_reason(client):
+    payload = {
+        "customer_name": "Karthik Subramanian",
+        "phone": "9840123456",
+        "city": "Coimbatore",
+        "function_date": "2026-12-25",
+        "occasion": "housewarming",
+        "service_type": "full_service",
+        "plate_count": 5,
+        "plate_types": ["fruits"],
+        "stage_required": False,
+    }
+    create_res = client.post("/api/bookings", json=payload)
+    assert create_res.status_code == 201
+    booking_id = create_res.json()["id"]
+
+    # Missing / whitespace reason must fail with 400
+    missing_res = client.patch(f"/api/bookings/{booking_id}/cancel")
+    assert missing_res.status_code == 400
+
+    blank_res = client.patch(f"/api/bookings/{booking_id}/cancel?reason=%20%20")
+    assert blank_res.status_code == 400
+
+    # Valid reason cancels the booking and records reason in notes
+    ok_res = client.patch(f"/api/bookings/{booking_id}/cancel?reason=Date%20postponed")
+    assert ok_res.status_code == 200
+    data = ok_res.json()
+    assert data["status"] == "cancelled"
+    assert "Date postponed" in (data["notes"] or "")

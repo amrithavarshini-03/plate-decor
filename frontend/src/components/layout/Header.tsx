@@ -82,7 +82,7 @@ export function Header() {
               {SITE_CONFIG.businessName}
             </span>
             <span className="text-[10px] tracking-widest uppercase text-[#2F5D3A] font-semibold mt-0.5">
-              Ceremonial Plating
+              {language === "ta" ? "மங்கலத் தட்டு அலங்காரம்" : "Ceremonial Plating"}
             </span>
           </Link>
         </div>
@@ -150,16 +150,16 @@ export function Header() {
                 ? "bg-[#2F5D3A] text-white border-[#2F5D3A]"
                 : "bg-[#FFFDF9] border-[#E8DAC8] text-[#2B1A2E] hover:border-[#2F5D3A] hover:bg-[#FAF3E7]"
             }`}
-            title="View My Ceremonial Orders & Quotes"
+            title={language === "ta" ? "எனது ஆர்டர்கள் மற்றும் மேற்கோள்களைப் பார்க்க" : "View My Ceremonial Orders & Quotes"}
           >
             <ShoppingBag className="w-3.5 h-3.5 text-[#E9A62B]" />
-            <span>My Orders</span>
+            <span>{language === "ta" ? "எனது ஆர்டர்கள்" : "My Orders"}</span>
           </Link>
 
           {/* Customer Auth Button */}
           {customer ? (
             <div className="flex items-center gap-1.5 bg-[#FAF3E7] border border-[#E8DAC8] rounded-full px-3 py-1 text-xs">
-              <Link href="/my-orders" className="flex items-center gap-1.5 hover:underline" title="View Profile & Orders">
+              <Link href="/my-orders" className="flex items-center gap-1.5 hover:underline" title={language === "ta" ? "சுயவிவரம் & ஆர்டர்கள்" : "View Profile & Orders"}>
                 <User className="w-3.5 h-3.5 text-[#2F5D3A]" />
                 <span className="font-semibold text-[#2B1A2E] max-w-[100px] truncate">
                   {customer.full_name || customer.username}
@@ -167,7 +167,7 @@ export function Header() {
               </Link>
               <button
                 onClick={handleCustomerLogout}
-                title="Sign Out"
+                title={language === "ta" ? "வெளியேறு" : "Sign Out"}
                 className="ml-1 text-[#A8232F] hover:text-red-700 p-0.5 cursor-pointer"
               >
                 <LogOut className="w-3 h-3" />
@@ -179,7 +179,7 @@ export function Header() {
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E8DAC8] bg-[#FFFDF9] text-xs font-semibold text-[#2B1A2E] hover:border-[#2F5D3A] hover:bg-[#FAF3E7] transition-all duration-200 shadow-2xs"
             >
               <User className="w-3.5 h-3.5 text-[#2F5D3A]" />
-              <span>Sign In</span>
+              <span>{language === "ta" ? "உள்நுழைக" : "Sign In"}</span>
             </Link>
           )}
         </div>
@@ -241,10 +241,10 @@ export function Header() {
             >
               <div className="flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-[#2F5D3A]" />
-                <span>My Orders & Quotations</span>
+                <span>{language === "ta" ? "எனது ஆர்டர்கள் & மேற்கோள்கள்" : "My Orders & Quotations"}</span>
               </div>
               <span className="text-[10px] uppercase font-semibold text-[#8B5E14] bg-[#FAF3E7] px-2 py-0.5 rounded-full border border-[#E8DAC8]">
-                View
+                {language === "ta" ? "காண்க" : "View"}
               </span>
             </Link>
 
@@ -265,7 +265,7 @@ export function Header() {
                   className="text-xs text-[#A8232F] font-semibold hover:underline flex items-center gap-1"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Sign Out</span>
+                  <span>{language === "ta" ? "வெளியேறு" : "Sign Out"}</span>
                 </button>
               </div>
             ) : (
@@ -275,7 +275,7 @@ export function Header() {
                 className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#2F5D3A] bg-[#2F5D3A]/5 text-xs font-bold text-[#2F5D3A]"
               >
                 <User className="w-4 h-4" />
-                <span>Customer Sign In / Create Account</span>
+                <span>{language === "ta" ? "உள்நுழைக / புதிய கணக்கு தொடங்க" : "Customer Sign In / Create Account"}</span>
               </Link>
             )}
           </div>

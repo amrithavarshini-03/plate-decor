@@ -210,13 +210,16 @@ export function getLocalBookings(): ApiBooking[] {
   }
 }
 
-export function updateLocalBookingStatus(id: string, status: ApiBooking["status"]): void {
+export function updateLocalBookingStatus(id: string, status: ApiBooking["status"], cancelNote?: string): void {
   if (typeof window === "undefined") return;
   try {
     const existing: ApiBooking[] = JSON.parse(localStorage.getItem("brb_local_bookings") || "[]");
     const found = existing.find((b) => b.id === id);
     if (found) {
       found.status = status;
+      if (cancelNote) {
+        found.notes = `${found.notes || ""}\n${cancelNote}`.trim();
+      }
       localStorage.setItem("brb_local_bookings", JSON.stringify(existing));
     }
   } catch {}
@@ -854,11 +857,16 @@ export const api = {
     return local;
   },
 
-  async cancelBooking(id: string, reason?: string): Promise<ApiBooking> {
-    updateLocalBookingStatus(id, "cancelled");
+  async cancelBooking(id: string, reason: string): Promise<ApiBooking> {
+    const trimmedReason = reason.trim();
+    if (!trimmedReason) {
+      throw new Error("Please provide a reason for cancelling the order.");
+    }
+    const localCancelNote = `[Cancelled by Customer]: ${trimmedReason}`;
+    updateLocalBookingStatus(id, "cancelled", localCancelNote);
     try {
       const res = await fetch(
-        `${BASE_URL}/api/bookings/${id}/cancel${reason ? `?reason=${encodeURIComponent(reason)}` : ""}`,
+        `${BASE_URL}/api/bookings/${id}/cancel?reason=${encodeURIComponent(trimmedReason)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -869,7 +877,15 @@ export const api = {
         saveLocalBooking(updated);
         return updated;
       }
-    } catch {}
+      const err = await res.json().catch(() => ({}));
+      if (res.status === 400) {
+        throw new Error(extractErrorMessage(err, "Cancellation failed"));
+      }
+    } catch (e: any) {
+      if (e?.message && e.message !== "Failed to fetch") {
+        throw e;
+      }
+    }
 
     const local = getLocalBookings().find((b) => b.id === id);
     if (local) {
@@ -888,6 +904,7 @@ export const api = {
       plate_types: [],
       stage_required: false,
       theme_colors: [],
+      notes: localCancelNote,
       status: "cancelled",
       deposit_paid: false,
       created_at: new Date().toISOString(),

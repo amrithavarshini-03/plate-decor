@@ -155,17 +155,21 @@ export default function ShopPage() {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFDF9] border border-[#E8DAC8] text-xs font-semibold text-[#C88515] uppercase tracking-wider">
           <ShoppingBag className="w-3.5 h-3.5" />
-          <span>DIY Sourcing & Recommendations</span>
+          <span>{language === "ta" ? "பொருட்கள் & பரிந்துரைகள்" : "DIY Sourcing & Recommendations"}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#2B1A2E]">
-          Shop the Look & Trusted Stores
+          {language === "ta" ? "பொருட்கள் & நம்பகமான கடைகள்" : "Shop the Look & Trusted Stores"}
         </h1>
         <p className="text-sm sm:text-base text-[#635166] leading-relaxed">
-          Prefer to arrange your ceremonial plates yourself? Here are our handpicked tools, trays, and trusted vendors across Tamil Nadu.
+          {language === "ta"
+            ? "உங்கள் விழாத் தட்டுகளை நீங்களே அலங்கரிக்க விரும்புகிறீர்களா? தமிழ்நாட்டில் உள்ள எங்களின் பரிந்துரைத்த பொருட்கள், தட்டுகள் மற்றும் நம்பகமான கடைகள் இங்கே."
+            : "Prefer to arrange your ceremonial plates yourself? Here are our handpicked tools, trays, and trusted vendors across Tamil Nadu."}
         </p>
 
         <p className="text-[11px] text-[#635166] italic bg-[#FAF5EE] p-3 rounded-xl border border-[#E8DAC8] max-w-xl mx-auto">
-          Disclosure: Some product links below are affiliate links. When you purchase through them, we may receive a small commission at no additional cost to you.
+          {language === "ta"
+            ? "அறிவிப்பு: கீழே உள்ள சில தயாரிப்பு இணைப்புகள் இணைப்பு (Affiliate) இணைப்புகளாகும். இதன் மூலம் நீங்கள் வாங்கும்போது உங்களுக்குக் கூடுதல் செலவின்றி எங்களுக்குச் சிறு கமிஷன் கிடைக்கலாம்."
+            : "Disclosure: Some product links below are affiliate links. When you purchase through them, we may receive a small commission at no additional cost to you."}
         </p>
       </div>
 
@@ -173,15 +177,15 @@ export default function ShopPage() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#E8DAC8] pb-4">
           <h2 className="font-serif text-2xl font-bold text-[#2B1A2E]">
-            Recommended Hardware & Essentials
+            {language === "ta" ? "பரிந்துரைக்கப்படும் தட்டுகள் & பொருட்கள்" : "Recommended Hardware & Essentials"}
           </h2>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             {[
-              { id: "all", label: "All Items" },
-              { id: "trays", label: "Trays & Fabrics" },
-              { id: "tools", label: "Carving Tools" },
-              { id: "toppers", label: "Figurines & Toppers" },
+              { id: "all", label: language === "ta" ? "அனைத்தும்" : "All Items" },
+              { id: "trays", label: language === "ta" ? "தட்டுகள் & துணிகள்" : "Trays & Fabrics" },
+              { id: "tools", label: language === "ta" ? "அலங்காரக் கருவிகள்" : "Carving Tools" },
+              { id: "toppers", label: language === "ta" ? "சிலைகள் & பொம்மைகள்" : "Figurines & Toppers" },
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -228,7 +232,7 @@ export default function ShopPage() {
                   rel="noopener noreferrer"
                   className="px-3.5 py-1.5 rounded-full bg-[#FAF3E7] hover:bg-[#E4C580]/40 text-xs font-semibold text-[#2B1A2E] flex items-center gap-1.5"
                 >
-                  <span>Buy Online</span>
+                  <span>{language === "ta" ? "ஆன்லைனில் வாங்க" : "Buy Online"}</span>
                   <ExternalLink className="w-3 h-3 text-[#C88515]" />
                 </a>
               </div>
@@ -241,13 +245,15 @@ export default function ShopPage() {
       <div className="space-y-8 bg-[#FFFDF9] rounded-3xl p-8 sm:p-12 border border-[#E8DAC8] shadow-sm">
         <div className="max-w-2xl space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#2F5D3A]">
-            Local Partner Discounts
+            {language === "ta" ? "உள்ளூர் கூட்டாளர் தள்ளுபடிகள்" : "Local Partner Discounts"}
           </span>
           <h2 className="font-serif text-3xl font-bold text-[#2B1A2E]">
-            Stores We Trust in Tamil Nadu
+            {language === "ta" ? "தமிழ்நாட்டில் நாங்கள் நம்பும் கடைகள்" : "Stores We Trust in Tamil Nadu"}
           </h2>
           <p className="text-xs sm:text-sm text-[#635166]">
-            Visit our vetted local bazaar partners in person. Mention BRB Decors at the counter to unlock exclusive courtesy discounts.
+            {language === "ta"
+              ? "எங்களின் பரிந்துரைக்கப்பட்ட உள்ளூர் கடைகளுக்கு நேரில் செல்லுங்கள். கடையில் BRB Decors பெயரைக் குறிப்பிட்டு சிறப்புத் தள்ளுபடி பெறுங்கள்."
+              : "Visit our vetted local bazaar partners in person. Mention BRB Decors at the counter to unlock exclusive courtesy discounts."}
           </p>
         </div>
 
@@ -280,7 +286,7 @@ export default function ShopPage() {
                   rel="noopener noreferrer"
                   className="text-xs font-semibold text-[#2F5D3A] hover:underline flex items-center gap-1"
                 >
-                  <span>Open in Google Maps</span>
+                  <span>{language === "ta" ? "கூகுள் மேப்பில் திறக்க" : "Open in Google Maps"}</span>
                   <span>➔</span>
                 </a>
               </div>

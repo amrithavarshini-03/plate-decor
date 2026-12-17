@@ -150,10 +150,16 @@ def get_my_orders(
 @router.patch("/{booking_id}/cancel", response_model=BookingOut)
 def cancel_booking_customer(
     booking_id: str,
-    reason: Optional[str] = None,
+    reason: Optional[str] = Query(None),
     db: Session = Depends(get_db),
 ):
-    """Customer endpoint: allows a customer to cancel their booking anytime."""
+    """Customer endpoint: allows a customer to cancel their booking with a mandatory reason."""
+    if not reason or not reason.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cancellation reason is required",
+        )
+
     booking = db.query(Booking).filter(Booking.id == booking_id).first()
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
@@ -163,9 +169,7 @@ def cancel_booking_customer(
 
     booking.status = "cancelled"
     timestamp = datetime.datetime.utcnow().strftime("%d %b %Y, %I:%M %p UTC")
-    cancel_note = f"[Cancelled by Customer on {timestamp}]"
-    if reason and reason.strip():
-        cancel_note += f": {reason.strip()}"
+    cancel_note = f"[Cancelled by Customer on {timestamp}]: {reason.strip()}"
     booking.notes = f"{booking.notes or ''}\n{cancel_note}".strip()
     booking.updated_at = datetime.datetime.utcnow()
 

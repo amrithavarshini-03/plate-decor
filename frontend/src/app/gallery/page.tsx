@@ -85,7 +85,7 @@ export default function GalleryPage() {
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFDF9] border border-[#E8DAC8] text-xs font-semibold text-[#2F5D3A] uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5 text-[#E9A62B]" />
-          <span>Ceremonial Portfolio</span>
+          <span>{language === "ta" ? "விழா அலங்காரப் பதிவுகள்" : "Ceremonial Portfolio"}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#2B1A2E]">
           {t.galleryPage.title}
@@ -101,7 +101,7 @@ export default function GalleryPage() {
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2F5D3A]">
               <Filter className="w-4 h-4" />
-              <span>Refine Arrangements</span>
+              <span>{language === "ta" ? "அலங்காரங்களைத் தேர்ந்தெடுக்க" : "Refine Arrangements"}</span>
             </div>
 
             {/* Prominent "Saved" Button */}
@@ -132,12 +132,12 @@ export default function GalleryPage() {
           <div className="flex items-center gap-3">
             {showSavedOnly && (
               <span className="text-xs text-[#A8232F] font-semibold flex items-center gap-1">
-                <span>✦ Showing Saved Plates</span>
+                <span>{language === "ta" ? "✦ சேமித்த தட்டுகள் மட்டும்" : "✦ Showing Saved Plates"}</span>
                 <button
                   onClick={() => setShowSavedOnly(false)}
                   className="underline ml-1 hover:text-[#7D1B24]"
                 >
-                  (View All)
+                  {language === "ta" ? "(அனைத்தும்)" : "(View All)"}
                 </button>
               </span>
             )}
@@ -152,7 +152,7 @@ export default function GalleryPage() {
                 className="text-xs text-[#A8232F] hover:underline font-semibold flex items-center gap-1"
               >
                 <RotateCcw className="w-3 h-3" />
-                <span>Reset All Filters</span>
+                <span>{language === "ta" ? "வடிகட்டிகளை மீட்டமைக்க" : "Reset All Filters"}</span>
               </button>
             )}
           </div>
@@ -163,73 +163,73 @@ export default function GalleryPage() {
           {/* Occasion */}
           <div>
             <label className="block text-[11px] font-semibold text-[#635166] uppercase mb-1.5">
-              Occasion
+              {language === "ta" ? "விழா வகை" : "Occasion"}
             </label>
             <select
               value={selectedOccasion}
               onChange={(e) => setSelectedOccasion(e.target.value)}
               className="w-full text-xs font-medium rounded-xl border border-[#E8DAC8] bg-[#FAF5EE] px-3 py-2 text-[#2B1A2E] focus:outline-none focus:border-[#2F5D3A]"
             >
-              <option value="all">All Occasions</option>
-              <option value="puberty">Puberty Ceremony (Manjal Neerattu)</option>
-              <option value="wedding">Wedding & Engagements</option>
-              <option value="baby_shower">Valaikappu / Baby Shower</option>
-              <option value="housewarming">Housewarming / Festivals</option>
+              <option value="all">{language === "ta" ? "அனைத்து விழாக்களும்" : "All Occasions"}</option>
+              <option value="puberty">{language === "ta" ? "மஞ்சள் நீராட்டு விழா" : "Puberty Ceremony (Manjal Neerattu)"}</option>
+              <option value="wedding">{language === "ta" ? "திருமணம் & நிச்சயதார்த்தம்" : "Wedding & Engagements"}</option>
+              <option value="baby_shower">{language === "ta" ? "வளைகாப்பு / சீமந்தம்" : "Valaikappu / Baby Shower"}</option>
+              <option value="housewarming">{language === "ta" ? "புதுமனை புகுவிழா / விசேஷங்கள்" : "Housewarming / Festivals"}</option>
             </select>
           </div>
 
           {/* Plate Type */}
           <div>
             <label className="block text-[11px] font-semibold text-[#635166] uppercase mb-1.5">
-              Plate Style
+              {t.galleryPage.plateTypes}
             </label>
             <select
               value={selectedPlateType}
               onChange={(e) => setSelectedPlateType(e.target.value)}
               className="w-full text-xs font-medium rounded-xl border border-[#E8DAC8] bg-[#FAF5EE] px-3 py-2 text-[#2B1A2E] focus:outline-none focus:border-[#2F5D3A]"
             >
-              <option value="all">All Styles</option>
-              <option value="fruits">Fruit Mandalas</option>
-              <option value="flowers">Fresh Flower Rings</option>
-              <option value="sweets_dryfruits">Sweets & Dry Fruits</option>
-              <option value="deity">Deity Figurine Plates</option>
-              <option value="baby_theme">Baby Cradle & Cutouts</option>
-              <option value="stage_backdrop">Stage Backdrops</option>
+              <option value="all">{language === "ta" ? "அனைத்து வகைகளும்" : "All Styles"}</option>
+              <option value="fruits">{language === "ta" ? "பழ மண்டலங்கள்" : "Fruit Mandalas"}</option>
+              <option value="flowers">{language === "ta" ? "புதிய மலர் வளையங்கள்" : "Fresh Flower Rings"}</option>
+              <option value="sweets_dryfruits">{language === "ta" ? "இனிப்பு & உலர் பழங்கள்" : "Sweets & Dry Fruits"}</option>
+              <option value="deity">{language === "ta" ? "தெய்வ சிலை தட்டுகள்" : "Deity Figurine Plates"}</option>
+              <option value="baby_theme">{language === "ta" ? "குழந்தை தொட்டில் & வடிவங்கள்" : "Baby Cradle & Cutouts"}</option>
+              <option value="stage_backdrop">{language === "ta" ? "மேடை அலங்காரங்கள்" : "Stage Backdrops"}</option>
             </select>
           </div>
 
           {/* Color Theme */}
           <div>
             <label className="block text-[11px] font-semibold text-[#635166] uppercase mb-1.5">
-              Color Swatch
+              {t.galleryPage.colorTheme}
             </label>
             <select
               value={selectedTheme}
               onChange={(e) => setSelectedTheme(e.target.value)}
               className="w-full text-xs font-medium rounded-xl border border-[#E8DAC8] bg-[#FAF5EE] px-3 py-2 text-[#2B1A2E] focus:outline-none focus:border-[#2F5D3A]"
             >
-              <option value="all">All Palette Themes</option>
-              <option value="turmeric_gold">Turmeric & Marigold Gold</option>
-              <option value="banana_green">Banana Leaf Green</option>
-              <option value="kumkum_red">Kumkum Red & Crimson</option>
-              <option value="lotus_pink">Lotus & Rose Blush</option>
+              <option value="all">{language === "ta" ? "அனைத்து வண்ணங்களும்" : "All Palette Themes"}</option>
+              <option value="turmeric_gold">{language === "ta" ? "மஞ்சள் & பொன் வண்ணம்" : "Turmeric & Marigold Gold"}</option>
+              <option value="banana_green">{language === "ta" ? "வாழை இலைப் பச்சை" : "Banana Leaf Green"}</option>
+              <option value="kumkum_red">{language === "ta" ? "குங்குமச் சிவப்பு" : "Kumkum Red & Crimson"}</option>
+              <option value="lotus_pink">{language === "ta" ? "தாமரை & ரோஜா இளஞ்சிவப்பு" : "Lotus & Rose Blush"}</option>
             </select>
           </div>
 
           {/* Budget Tier */}
           <div>
             <label className="block text-[11px] font-semibold text-[#635166] uppercase mb-1.5">
-              Arrangement Tier
+              {language === "ta" ? "அலங்காரத் தரம்" : "Arrangement Tier"}
             </label>
             <select
               value={selectedBudget}
               onChange={(e) => setSelectedBudget(e.target.value)}
               className="w-full text-xs font-medium rounded-xl border border-[#E8DAC8] bg-[#FAF5EE] px-3 py-2 text-[#2B1A2E] focus:outline-none focus:border-[#2F5D3A]"
             >
-              <option value="all">All Tiers</option>
-              <option value="simple">Simple (Starting tier)</option>
-              <option value="signature">Signature (Most Popular)</option>
-              <option value="grand">Grand (Royal Varisai)</option>
+              <option value="all">{language === "ta" ? "அனைத்து தரங்களும்" : "All Tiers"}</option>
+              <option value="simple">{language === "ta" ? "எளிய வகை (தொடக்க நிலை)" : "Simple (Starting tier)"}</option>
+              <option value="signature">{language === "ta" ? "சிறப்பு வகை (பிரபலமானது)" : "Signature (Most Popular)"}</option>
+              <option value="grand">{language === "ta" ? "ராஜகம்பீர வகை (சீர்வரிசை)" : "Grand (Royal Varisai)"}</option>
             </select>
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function GalleryPage() {
               {t.galleryPage.emptyState}
             </h3>
             <PetalButton onClick={resetFilters} size="sm" variant="secondary">
-              Reset Filters
+              {language === "ta" ? "வடிகட்டிகளை மீட்டமைக்க" : "Reset Filters"}
             </PetalButton>
           </div>
         )
@@ -363,7 +363,7 @@ export default function GalleryPage() {
 
                   <div className="pt-3 border-t border-[#F4EDE0] flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#2F5D3A] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                      <span>Inspect Details</span>
+                      <span>{language === "ta" ? "விவரங்களைக் காண்க" : "Inspect Details"}</span>
                       <span>➔</span>
                     </span>
                   </div>
